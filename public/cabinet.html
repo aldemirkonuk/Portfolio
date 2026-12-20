@@ -437,7 +437,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opac
 /* finish odds line */
 .odds{position:fixed;left:0;right:0;bottom:0;height:14px;z-index:55;cursor:help}
 .odds::before{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--tint)}
-.odds b{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--court);transform-origin:0 50%;transform:scaleX(.2);opacity:.75}
+.odds b{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--court);transform-origin:0 50%;transform:scaleX(.1);opacity:.75}
 .odds .tip{position:absolute;bottom:12px;left:50%;transform:translate(-50%,6px);width:max-content;max-width:min(360px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.45;color:var(--soft);box-shadow:0 14px 40px var(--shade);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .odds .tip button{margin-left:6px;background:none;border:0;padding:0;font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--court);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .odds:hover .tip,.odds.show .tip,.odds:focus-within .tip{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
@@ -642,10 +642,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opac
     <button class="btn mx" data-close type="button">Esc</button>
     <h3>The line at the bottom</h3><p class="sub">A live guess at whether you'll read to the end.</p>
     <h4>Starting point</h4>
-    <p>Most people don't scroll far: Nielsen Norman Group found about 74% of viewing time stays in the first two screens. So I start you at 20%.</p>
+    <p>Most people don't scroll far: Nielsen Norman Group found about 74% of viewing time stays in the first two screens. So I start you at 10%.</p>
     <h4>What moves it</h4>
     <p>How far you've come, how long you actually read (slow scroll, pauses), whether you skim (fast flicks), and whether you open things. Each nudges a logistic model, then the line eases toward it.</p>
-    <pre>z = logit(0.20)
+    <pre>z = logit(0.10)
   + 3.4 &middot; progress          // chapters seen, 0..1
   + 0.45 &middot; min(opened, 4)   // panels, games, the lab
   + 1.2 &middot; min(reading / 60s, 1)
@@ -817,7 +817,7 @@ var CH=[
   gal:[['msu-champions','CMU Classic champions, MSU Club Basketball','The MSU Club Basketball team in white Spartans jerseys with the championship trophy'],
    ['msu-trophy','The trophy, up close','Two MSU Club Basketball players holding the trophy on court'],
    ['tac-shot','Tarsus American College, 2022','Number 5 in maroon shooting a jump shot'],
-   ['','Hyrox training']],
+   ['training-jump','Explosive day, Antalya, 2022','Mid-air during jump training in a gym, feet above the box']],
   act:[['Run the eight stations','hx']],tags:['Basketball','Captain','Hyrox','Strength']},
  {g:'court',l:'Community',cat:'Side quests · Community',t:'Showing up.',
   lead:"East Lansing became home because people made room for me. As <b>vice president of the MSU Turkish Student Association</b>, I get to do the same for the next person.",
@@ -1674,7 +1674,7 @@ function heroFrame(now){
 }
 
 /* ---------- finish line: a live guess at whether you'll reach the end ---------- */
-var OD={p:.2,shown:.2,start:null,inter:0,read:0,skim:0,lastY:window.scrollY||0,lastT:0,done:false,bar:$('oddsB'),tx:$('oddsTx'),el:$('odds'),k:''};
+var OD={p:.1,shown:.1,start:null,inter:0,read:0,skim:0,lastY:window.scrollY||0,lastT:0,done:false,bar:$('oddsB'),tx:$('oddsTx'),el:$('odds'),k:''};
 function logit(p){return Math.log(p/(1-p))}
 document.addEventListener('click',function(e){
   var t=e.target.closest&&e.target.closest('[data-egg],.pi-xp,.pi-hit,#labBtn,#helpBtn,.portrait');
@@ -1696,7 +1696,7 @@ function oddsFrame(now){
   var last=CH.length-1;
   if(cur>=last){if(!OD.done){OD.done=true;var fe=$('oddsEnd');if(fe)fe.textContent='When you started, I gave you a 10% chance of getting this far. Glad I was wrong.'}OD.p=1}
   else if(!OD.done){
-    var z=logit(.2)+3.4*(cur/last)+.45*Math.min(OD.inter,4)+1.2*Math.min(OD.read/60,1)-1.0*Math.min(OD.skim/6,1);
+    var z=logit(.1)+3.4*(cur/last)+.45*Math.min(OD.inter,4)+1.2*Math.min(OD.read/60,1)-1.0*Math.min(OD.skim/6,1);
     OD.p=1/(1+Math.exp(-z));
     if(OD.start===null&&cur>=1)OD.start=OD.p;
   }
