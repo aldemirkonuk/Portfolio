@@ -153,7 +153,6 @@ canvas.cl{display:block;width:100%;max-width:460px;height:auto;margin-bottom:12p
 .fc b::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(150deg,rgba(255,255,255,.36),rgba(255,255,255,0) 44%,rgba(0,0,0,.12));pointer-events:none}
 .fc b.t{background-size:300% 300%;background-repeat:no-repeat}
 .fc b.t[data-f="F"]{background-color:#EDE9DC}
-.fc b.t.mid[data-f="F"]{background:var(--ph-F) center/cover}
 .fc b.t[data-f="R"]{background-image:var(--ph-R,none)}
 .fc b.t[data-f="L"]{background-image:var(--ph-L,none)}
 .fc b.t[data-f="U"]{background-image:var(--ph-U,none)}
@@ -629,7 +628,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:3;opac
       <li data-act="hx"><kbd>hyrox</kbd>Type it. Eight stations.</li>
       <li data-act="disco"><kbd>&uarr;&uarr;&darr;&darr;&larr;&rarr;&larr;&rarr; B A</kbd>You know the one. Lights off.</li>
       <li data-act="fig"><kbd>F</kbd>Switch the figure's style.</li>
-            <li><kbd>Photos</kbd>Drop up to six images on the page: the first goes on the center tile, the rest wrap the other faces.</li>
+            <li><kbd>Photos</kbd>Drop up to six images on the page: the first becomes the portrait, the rest wrap faces of the cube.</li>
     </ul>
   </div>
 </div>
@@ -839,8 +838,7 @@ function heroHTML(){
   return '<div class="heroTop rv"><div class="portrait" id="portrait" role="button" tabindex="0" aria-label="Portrait of Aldemir Konuk"><b class="ph"></b></div><span class="cat" style="text-align:left">Portfolio<br>Michigan State University</span></div>'+
   '<h1 class="rv kn" aria-label="Aldemir Konuk"><span class="ln" aria-hidden="true">'+kSplit('Aldemir')+'</span><span class="ln" aria-hidden="true">'+kSplit('Konuk')+'</span></h1>'+
   '<p class="role rv">ML researcher &middot; Founder &middot; Former pro point guard</p>'+
-  '<p class="lead rv">I build <b>AI systems that can be checked</b>, and start companies where I find a gap. I learned to look for gaps playing professional basketball in Türkiye; now I study Computer Science at Michigan State, class of 2027.</p>'+
-  '<div class="glance rv"><div><b><span class="cn" data-to="16">16</span></b><span>Months in an MSU machine learning lab</span></div><div><b><span class="cn" data-to="4">4</span></b><span>Restaurants piloting Mudavym</span></div><div><b><span class="cn" data-to="96">96</span>%</b><span>Precision, accessibility checker at Nexent Bank</span></div><div><b><span class="cn" data-to="15">15</span></b><span>Years of basketball, four professional</span></div></div>'+
+  '<p class="lead rv">Hi, I\'m a <b>computer science student at Michigan State University</b>, class of 2027. I moved to the US from Türkiye, where I played professional basketball. My passion is <b>AI, machine learning and data analysis</b>: I like to understand how data is created, how it is extracted, and what it can tell us.</p>'+
   '<p class="cue rv">Scroll. The cube turns with you.</p>';
 }
 function finHTML(){
@@ -905,7 +903,6 @@ function build(){
         var b=document.createElement('b');b.className='t';b.dataset.f=f.k;
         var col=f.k==='F'?(x+1):f.k==='R'?(1-z):f.k==='L'?(z+1):f.k==='B'?(1-x):(x+1),row=f.k==='U'?(z+1):f.k==='D'?(1-z):(y+1);
         b.style.backgroundPosition=(col*50)+'% '+(row*50)+'%';
-        if(f.k==='F'&&!x&&!y){b.classList.add('mid');b.style.backgroundPosition=''}
         if(f.k!=='F'){b.style.backgroundColor=f.col;b.style.color=f.ic;if(Math.abs(x)+Math.abs(y)+Math.abs(z)===1)b.innerHTML=ICON[f.k]}
         fc.appendChild(b);
       }
